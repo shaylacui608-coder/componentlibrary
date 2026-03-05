@@ -1,0 +1,225 @@
+.section {
+  margin-bottom: 48px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* Colors */
+.colorGroup {
+  margin-bottom: var(--space-8);
+}
+
+.groupLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  min-width: 200px;
+}
+
+.swatchColor {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-divider);
+  flex-shrink: 0;
+}
+
+.swatchDark {
+  border-color: var(--color-border);
+}
+
+.swatchMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.swatchHex {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  font-family: monospace;
+}
+
+.swatchLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.swatchVar {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+  font-family: monospace;
+}
+
+/* Gradient */
+.gradientCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  width: fit-content;
+}
+
+.gradientSwatch {
+  width: 120px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-gradient);
+}
+
+/* Typography */
+.fontNote {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.typeTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.typeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.typeRow:last-child {
+  border-bottom: none;
+}
+
+.typeMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+}
+
+.typeVar {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+  font-family: monospace;
+}
+
+.typeSpec {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.typeSample {
+  color: var(--color-text);
+  font-family: var(--font);
+}
+
+/* Spacing */
+.spacingList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.spacingRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.spacingVar {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+  font-family: monospace;
+  min-width: 80px;
+}
+
+.spacingValue {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  min-width: 36px;
+}
+
+.spacingBar {
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  opacity: 0.7;
+  min-width: 6px;
+}
+
+/* Radius */
+.radiiRow {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.radiusCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.radiusBox {
+  width: 64px;
+  height: 64px;
+  background: var(--color-primary-light);
+  border: 2px solid var(--color-primary);
+}
+
+.radiusVar {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+  font-family: monospace;
+}
+
+.radiusValue {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.radiusLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}

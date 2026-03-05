@@ -1,0 +1,199 @@
+/* ── Outer wrapper (includes error text) ── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ── Main tile ── */
+.tile {
+  width: 335px;
+  height: 188px;
+  border-radius: 12px;
+  border: 1px solid #EBEDF0;
+  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tileError {
+  border-color: var(--color-danger);
+}
+
+/* ── Empty state: illustration ── */
+.illustration {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Upload button (empty state overlay) ── */
+.uploadBtn {
+  position: absolute;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 9px 22px;
+  font-size: var(--text-base);
+  font-family: var(--font);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.uploadBtnIcon {
+  font-size: 15px;
+}
+
+/* ── Uploading ── */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.uploadingText {
+  font-size: var(--text-sm);
+  color: var(--color-text-hint);
+  margin-top: var(--space-2);
+}
+
+/* ── Single uploaded ── */
+.fullPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.deleteBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reEnterBtn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  color: white;
+  font-size: var(--text-sm);
+  padding: 6px 0;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+/* ── Multi uploaded grid ── */
+.multiGrid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.thumb {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbDelete {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.addBtn {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border);
+  background: var(--color-surface-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.addIcon {
+  font-size: 22px;
+  color: var(--color-text-hint);
+  line-height: 1;
+}
+
+.addLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+  font-family: var(--font);
+}
+
+.addCount {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+  font-family: var(--font);
+}
+
+/* ── Error text below tile ── */
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+  padding-left: 2px;
+}

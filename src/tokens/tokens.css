@@ -1,0 +1,53 @@
+:root {
+  /* ── Colors: Primary ─────────────────────────────── */
+  --color-primary:          #0087ff;
+  --color-primary-light:    #f0fbff;
+  --color-primary-gradient: linear-gradient(90deg, #00a1ff, #0087ff);
+
+  /* ── Colors: Text ────────────────────────────────── */
+  --color-text:          #101011;
+  --color-text-secondary:#64676c;
+  --color-text-hint:     #95989d;
+  --color-text-disabled: #d0d2d8;
+  --color-text-inverse:  #ffffff;
+
+  /* ── Colors: Surface ─────────────────────────────── */
+  --color-surface:    #ffffff;
+  --color-surface-bg: #f7f9fc;
+
+  /* ── Colors: Border & Divider ────────────────────── */
+  --color-border:          #d3d9e0;
+  --color-divider:         #eaecef;
+  --color-divider-section: #e4e6ec;
+
+  /* ── Colors: Status ──────────────────────────────── */
+  --color-danger:  #f04330;
+  --color-warning: #fa6c00;
+
+  /* ── Typography ──────────────────────────────────── */
+  --font: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-xs:   10px; --lh-xs:   14px;
+  --text-sm:   12px; --lh-sm:   18px;
+  --text-md:   13px; --lh-md:   20px;
+  --text-base: 14px; --lh-base: 22px;
+  --text-lg:   15px; --lh-lg:   22px;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+
+  /* ── Spacing ─────────────────────────────────────── */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 14px;
+  --space-8: 20px;
+
+  /* ── Border Radius ───────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   5px;
+  --radius-pill: 999px;
+}

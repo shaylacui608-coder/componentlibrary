@@ -1,0 +1,111 @@
+.tile {
+  border: 1px solid #EBEDF0;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.uploading {
+  background: var(--color-surface-bg);
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewError {
+  opacity: 0.5;
+}
+
+.uploadBtn {
+  position: absolute;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 20px;
+  font-size: var(--text-base);
+  font-family: var(--font);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.uploadBtnIcon {
+  font-size: 15px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.uploadingText {
+  font-size: var(--text-sm);
+  color: var(--color-text-hint);
+}
+
+.deleteBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reEnterBtn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  color: white;
+  font-size: var(--text-xs);
+  padding: var(--space-1) 0;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+.error {
+  border-color: var(--color-danger);
+}
+
+.errorText {
+  position: absolute;
+  bottom: 24px;
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  text-align: center;
+  padding: 0 var(--space-4);
+}

@@ -1,0 +1,21 @@
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: 80px 40px;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-divider-section);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-hint);
+  max-width: 400px;
+  line-height: var(--lh-base);
+}

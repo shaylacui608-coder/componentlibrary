@@ -1,0 +1,119 @@
+.wrapper {
+  width: 335px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-divider);
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.selected .row {
+  border-bottom-color: var(--color-primary);
+}
+
+.error .row {
+  border-bottom-color: var(--color-danger);
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.label {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.value {
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.placeholder {
+  color: var(--color-text-hint);
+}
+
+.active .row {
+  border-bottom-color: var(--color-primary);
+}
+
+.arrow {
+  font-size: 16px;
+  color: var(--color-text-disabled);
+  display: inline-block;
+  transition: transform 0.2s;
+  transform: rotate(90deg);
+}
+
+.arrowOpen {
+  transform: rotate(-90deg);
+}
+
+/* Dropdown list */
+.optionList {
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+  margin-top: var(--space-2);
+  position: relative;
+  z-index: 10;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--space-6);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-divider);
+  transition: background 0.1s;
+}
+
+.option:last-child {
+  border-bottom: none;
+}
+
+.option:hover {
+  background: var(--color-surface-bg);
+}
+
+.optionSelected {
+  color: var(--color-primary);
+}
+
+.checkmark {
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+.descText {
+  font-size: var(--text-sm);
+  color: var(--color-text-hint);
+}

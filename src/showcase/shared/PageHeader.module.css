@@ -1,0 +1,22 @@
+.header {
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-base);
+}
+
+.divider {
+  margin-top: var(--space-8);
+  height: 1px;
+  background: var(--color-divider-section);
+}

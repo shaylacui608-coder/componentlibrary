@@ -1,0 +1,106 @@
+.tile {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.empty {
+  border: 1.5px dashed var(--color-border);
+  background: var(--color-surface-bg);
+  cursor: pointer;
+  gap: 2px;
+}
+
+.uploading {
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface-bg);
+  gap: var(--space-2);
+}
+
+.uploaded, .error {
+  border: 1.5px solid var(--color-border);
+}
+
+.error {
+  border-color: var(--color-danger);
+}
+
+.plus {
+  font-size: 24px;
+  color: var(--color-text-hint);
+  line-height: 1;
+}
+
+.label {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+}
+
+.count {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.uploadingText {
+  font-size: var(--text-xs);
+  color: var(--color-text-hint);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #c8d8e8 0%, #a0b8cc 100%);
+  object-fit: cover;
+}
+
+.photoError {
+  opacity: 0.7;
+}
+
+.deleteBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.errorText {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  text-align: center;
+  white-space: nowrap;
+}
