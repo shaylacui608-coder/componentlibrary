@@ -7,13 +7,7 @@ import gridStyles from '../../shared/cardGrid.module.css'
 
 const TYPE_OPTIONS: RowUnitType[] = ['text', 'map', 'qualification', 'id-card', 'multi-image']
 
-const TYPE_LABELS: Record<RowUnitType, string> = {
-  text: '文字信息',
-  map: '地图',
-  qualification: '资质信息',
-  'id-card': '身份证',
-  'multi-image': '多图',
-}
+
 
 export function RowUnitPage() {
   const [openModal, setOpenModal] = useState(false)
