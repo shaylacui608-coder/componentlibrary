@@ -1,41 +1,45 @@
+import { useState } from 'react'
 import styles from './OptionTag.module.css'
 
-export type OptionTagType = 'single' | 'multi' | 'single-light'
-export type OptionTagState = 'default' | 'selected' | 'disabled'
-export type OptionTagSize = 'large' | 'medium' | 'small'
-
 interface Props {
-  type?: OptionTagType
-  state?: OptionTagState
-  size?: OptionTagSize
   label?: string
-  onClick?: () => void
+  options?: string[]
+  defaultValue?: string
+  disabled?: boolean
+  forceError?: boolean
+  errorText?: string
 }
 
 export function OptionTag({
-  type = 'single',
-  state = 'default',
-  size = 'medium',
-  label = '选项',
-  onClick,
+  label = '有效日期',
+  options = ['截止日期', '永久有效'],
+  defaultValue,
+  disabled = false,
+  forceError = false,
+  errorText = '报错文案超过一行可折行',
 }: Props) {
+  const [value, setValue] = useState<string | undefined>(defaultValue ?? options[0])
+
   return (
-    <div
-      className={`${styles.tag} ${styles[type]} ${styles[state]} ${styles[size]}`}
-      onClick={state !== 'disabled' ? onClick : undefined}
-      style={onClick && state !== 'disabled' ? { cursor: 'pointer' } : undefined}
-    >
-      {type === 'multi' && (
-        <span className={styles.checkbox}>
-          {state === 'selected' && '✓'}
-        </span>
-      )}
-      {type === 'single' && (
-        <span className={styles.radio}>
-          {state === 'selected' && <span className={styles.radioDot} />}
-        </span>
-      )}
-      <span className={styles.label}>{label}</span>
+    <div className={`${styles.wrapper} ${forceError ? styles.error : ''}`}>
+      <div className={`${styles.row} ${disabled ? styles.disabled : ''}`}>
+        <div className={styles.labelArea}>
+          <span className={styles.label}>{label}</span>
+        </div>
+        <div className={styles.tagsArea}>
+          {options.map((opt) => (
+            <button
+              key={opt}
+              className={`${styles.tag} ${value === opt ? styles.selected : ''}`}
+              onClick={() => !disabled && setValue(opt)}
+              disabled={disabled}
+            >
+              {opt}
+            </button>
+          ))}
+        </div>
+      </div>
+      {forceError && <p className={styles.errorText}>{errorText}</p>}
     </div>
   )
 }

@@ -53,7 +53,6 @@ export function Input({
             onBlur={() => setFocused(false)}
           />
           {suffix && <span className={styles.suffix}>{suffix}</span>}
-          {!value && !focused && <span className={styles.arrow}>›</span>}
         </div>
       </div>
       {state === 'error' && <p className={styles.errorText}>{errorText}</p>}

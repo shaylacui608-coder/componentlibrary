@@ -11,7 +11,7 @@ body {
   font-size: var(--text-base);
   line-height: var(--lh-base);
   color: var(--color-text);
-  background: var(--color-surface-bg);
+  background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
 }
 

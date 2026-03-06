@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import styles from './DocUploadTile.module.css'
+import { BorderTrail } from '../../../shared/BorderTrail'
 
 type State = 'empty' | 'uploading' | 'uploaded' | 'error'
 
@@ -70,7 +71,7 @@ export function DocUploadTile({
         <>
           <img src={imageSrc} className={styles.preview} alt={imageAlt} />
           <button className={styles.uploadBtn} onClick={openPicker}>
-            <span className={styles.uploadBtnIcon}>📷</span>
+            <img src="/icon/camera.svg" className={styles.uploadBtnIcon} alt="" />
             点击上传
           </button>
         </>
@@ -78,6 +79,7 @@ export function DocUploadTile({
 
       {state === 'uploading' && (
         <>
+          <BorderTrail size={60} duration={3.5} />
           <span className={styles.spinner} />
           <span className={styles.uploadingText}>上传中...</span>
         </>

@@ -1,23 +1,21 @@
-.tag {
-  display: inline-flex;
-  align-items: center;
+.wrapper {
+  width: 335px;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  background: var(--color-surface);
-  transition: border-color 0.15s, background 0.15s;
 }
 
-/* Sizes */
-.large  { padding: var(--space-3) var(--space-6); font-size: var(--text-base); }
-.medium { padding: var(--space-2) var(--space-5); font-size: var(--text-sm); }
-.small  { padding: var(--space-1) var(--space-4); font-size: var(--text-xs); }
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-divider);
+  min-height: 48px;
+}
 
-/* States */
-.selected {
-  border-color: var(--color-primary);
-  background: var(--color-primary-light);
+.error .row {
+  border-bottom-color: var(--color-danger);
 }
 
 .disabled {
@@ -25,60 +23,49 @@
   pointer-events: none;
 }
 
+.labelArea {
+  width: 56px;
+  flex-shrink: 0;
+}
+
 .label {
-  color: var(--color-text-secondary);
-}
-
-.selected .label {
-  color: var(--color-primary);
+  font-size: var(--text-base);
   font-weight: var(--weight-medium);
+  color: var(--color-text);
+  word-break: break-all;
 }
 
-/* Radio / Checkbox indicators */
-.radio {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-border);
+.tagsArea {
+  flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
-.selected .radio {
+.tag {
+  padding: 5px 14px;
+  font-size: var(--text-sm);
+  font-family: var(--font);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  line-height: var(--lh-sm);
+}
+
+.tag:disabled {
+  cursor: default;
+}
+
+.tag.selected {
   border-color: var(--color-primary);
-  background: var(--color-primary);
+  color: var(--color-primary);
 }
 
-.radioDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: white;
-}
-
-.checkbox {
-  width: 14px;
-  height: 14px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  color: transparent;
-  flex-shrink: 0;
-}
-
-.selected .checkbox {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: white;
-}
-
-/* Single-light type: no indicator, just highlight */
-.single-light.selected {
-  border-color: var(--color-primary);
-  background: var(--color-primary-light);
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+  line-height: var(--lh-sm);
 }

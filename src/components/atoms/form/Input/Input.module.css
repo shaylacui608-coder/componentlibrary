@@ -29,8 +29,9 @@
 .labelArea {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  min-width: 60px;
+  width: 56px;
   flex-shrink: 0;
 }
 
@@ -38,7 +39,7 @@
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   color: var(--color-text);
-  white-space: nowrap;
+  word-break: break-all;
 }
 
 .optional {

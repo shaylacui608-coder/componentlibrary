@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import styles from './FacadePhoto.module.css'
+import { BorderTrail } from '../../../shared/BorderTrail'
 
 interface Props {
   mode?: 'single' | 'multi'
@@ -65,26 +66,33 @@ export function FacadePhoto({
           onChange={handleFileChange}
         />
 
-        {/* ── Empty state ── */}
-        {isEmpty && !uploading && (
+        {/* ── Empty + Uploading: fan cards always visible ── */}
+        {isEmpty && (
           <>
-            <img
-              src="/pictureupload/门脸照片素材.png"
-              className={styles.illustration}
-              alt="门脸照片示意"
-            />
-            <button className={styles.uploadBtn} onClick={openPicker}>
-              <span className={styles.uploadBtnIcon}>📷</span>
-              点击上传
-            </button>
-          </>
-        )}
+            <div className={styles.fanWrapper}>
+              <div className={`${styles.fanCard} ${styles.fanLeft}`}>
+                <img src="/pictureupload/门脸照片素材.png" className={styles.fanImg} alt="" />
+                {uploading && <BorderTrail size={32} duration={2.5} delay={0} borderRadius="8px" />}
+              </div>
+              <div className={`${styles.fanCard} ${styles.fanCenter}`}>
+                <img src="/pictureupload/门脸照片素材.png" className={styles.fanImg} alt="" />
+                {uploading && <BorderTrail size={32} duration={2.5} delay={0.5} borderRadius="8px" />}
+              </div>
+              <div className={`${styles.fanCard} ${styles.fanRight}`}>
+                <img src="/pictureupload/门脸照片素材.png" className={styles.fanImg} alt="" />
+                {uploading && <BorderTrail size={32} duration={2.5} delay={1} borderRadius="8px" />}
+              </div>
+            </div>
 
-        {/* ── Uploading state ── */}
-        {uploading && (
-          <>
-            <span className={styles.spinner} />
-            <span className={styles.uploadingText}>上传中...</span>
+            {!uploading && (
+              <button className={styles.uploadBtn} onClick={openPicker}>
+                <img src="/icon/camera.svg" className={styles.uploadBtnIcon} alt="" />
+                点击上传
+              </button>
+            )}
+            {uploading && (
+              <span className={styles.uploadingText}>上传中...</span>
+            )}
           </>
         )}
 
@@ -92,7 +100,7 @@ export function FacadePhoto({
         {mode === 'single' && !isEmpty && !uploading && (
           <>
             <img src={photos[0]} className={styles.fullPhoto} alt="已上传" />
-            <button className={styles.deleteBtn} onClick={(e) => removePhoto(e, 0)}>🗑</button>
+            <button className={styles.deleteBtn} onClick={(e) => removePhoto(e, 0)}><img src="/icon/ic-delete.png" className={styles.deleteBtnIcon} alt="" /></button>
             <button className={styles.reEnterBtn} onClick={(e) => removePhoto(e, 0)}>重新输入</button>
           </>
         )}

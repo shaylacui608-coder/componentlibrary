@@ -14,6 +14,9 @@ export function PhotoUploadPage() {
   const [facadeError, setFacadeError] = useState(false)
   const [facadeErrorText, setFacadeErrorText] = useState('这是行报错文案')
 
+  // PhotoTile controls
+  const [photoError, setPhotoError] = useState(false)
+
   return (
     <div>
       <PageHeader
@@ -62,16 +65,14 @@ export function PhotoUploadPage() {
       </ComponentModal>
 
       <ComponentModal isOpen={openModal === 'photo'} onClose={() => setOpenModal(null)}
-        title="照片" titleEn="Photo Tile" figmaId="1:5937"
-        description="通用照片上传瓦片，80×80px。"
-        controlGroups={[]}
+        title="照片"
+        controlGroups={[
+          { label: '状态', controls: [
+            { type: 'toggle', label: '报错状态', value: photoError, onChange: setPhotoError },
+          ]},
+        ]}
       >
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <PhotoTile state="empty" count="0/10" />
-          <PhotoTile state="uploading" />
-          <PhotoTile state="uploaded" />
-          <PhotoTile state="error" />
-        </div>
+        <PhotoTile state={photoError ? 'error' : 'uploaded'} />
       </ComponentModal>
 
       <ComponentModal isOpen={openModal === 'video'} onClose={() => setOpenModal(null)}

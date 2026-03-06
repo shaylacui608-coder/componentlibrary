@@ -22,8 +22,6 @@ export function ComponentModal({
   isOpen,
   onClose,
   title,
-  titleEn,
-  figmaId,
   description,
   controlGroups,
   children,
@@ -47,8 +45,6 @@ export function ComponentModal({
         <div className={styles.header}>
           <div className={styles.headerLeft}>
             <span className={styles.title}>{title}</span>
-            {titleEn && <span className={styles.titleEn}>{titleEn}</span>}
-            {figmaId && <span className={styles.figmaId}>Figma {figmaId}</span>}
           </div>
           <button className={styles.closeBtn} onClick={onClose}>✕</button>
         </div>
@@ -59,7 +55,9 @@ export function ComponentModal({
         <div className={styles.body}>
           {/* Canvas */}
           <div className={styles.canvas}>
-            {children}
+            <div className={styles.canvasInner}>
+              {children}
+            </div>
           </div>
 
           {/* Controls panel */}

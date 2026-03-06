@@ -27,8 +27,7 @@ export function MapPage() {
       </div>
 
       <ComponentModal isOpen={openModal} onClose={() => setOpenModal(false)}
-        title="地图选址" titleEn="Map Picker" figmaId="1:5334"
-        description="门店地理位置展示与选址组件。375×220px。"
+        title="地图选址"
         controlGroups={[{ label: '状态', controls: [
           { type: 'radio', label: '显示状态',
             options: ['default', 'updated', 'relocated', 'operable', 'not-updated'],
