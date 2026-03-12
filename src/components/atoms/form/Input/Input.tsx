@@ -40,8 +40,8 @@ export function Input({
       <div className={styles.row}>
         <div className={styles.labelArea}>
           <span className={styles.label}>{label}</span>
-          {optional && <span className={styles.optional}>（选填）</span>}
         </div>
+        {optional && <span className={styles.optional}>（选填）</span>}
         <div className={styles.inputArea}>
           <input
             className={styles.input}

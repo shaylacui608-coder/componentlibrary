@@ -21,10 +21,9 @@ export function Dropdown({
   disabled = false,
 }: Props) {
   const [open, setOpen] = useState(false)
-  const [selected, setSelected] = useState('')
+  const [value, setValue] = useState('')
   const ref = useRef<HTMLDivElement>(null)
 
-  // Close on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
@@ -33,21 +32,29 @@ export function Dropdown({
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const state = disabled ? 'disabled' : forceError ? 'error' : open ? 'active' : selected ? 'selected' : 'default'
+  const state = disabled ? 'disabled' : forceError ? 'error' : open ? 'active' : value ? 'selected' : 'default'
 
   return (
     <div className={`${styles.wrapper} ${styles[state]}`} ref={ref}>
-      <div
-        className={styles.row}
-        onClick={() => !disabled && setOpen((o) => !o)}
-      >
-        <span className={styles.label}>{label}</span>
-        <div className={styles.right}>
-          <span className={`${styles.value} ${!selected ? styles.placeholder : ''}`}>
-            {selected || '请选择'}
-          </span>
-          <span className={`${styles.arrow} ${open ? styles.arrowOpen : ''}`}>›</span>
+      <div className={styles.row}>
+        <div className={styles.labelArea}>
+          <span className={styles.label}>{label}</span>
         </div>
+        <input
+          className={styles.input}
+          value={value}
+          placeholder="请选择"
+          disabled={disabled}
+          onChange={(e) => setValue(e.target.value)}
+          onClick={() => !disabled && setOpen(true)}
+          onFocus={() => !disabled && setOpen(true)}
+        />
+        <img
+          src="/icon/arrow.svg"
+          className={`${styles.arrow} ${open ? styles.arrowOpen : ''}`}
+          alt=""
+          onClick={(e) => { e.stopPropagation(); !disabled && setOpen((o) => !o) }}
+        />
       </div>
 
       {open && (
@@ -55,11 +62,11 @@ export function Dropdown({
           {options.map((opt) => (
             <li
               key={opt}
-              className={`${styles.option} ${selected === opt ? styles.optionSelected : ''}`}
-              onClick={() => { setSelected(opt); setOpen(false) }}
+              className={`${styles.option} ${value === opt ? styles.optionSelected : ''}`}
+              onClick={() => { setValue(opt); setOpen(false) }}
             >
               {opt}
-              {selected === opt && <span className={styles.checkmark}>✓</span>}
+              {value === opt && <span className={styles.checkmark}>✓</span>}
             </li>
           ))}
         </ul>
